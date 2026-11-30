@@ -2,15 +2,15 @@
 \toprule
 Abordagem & Modelo & n & Prec. & Recall & F1 & Acur. & Espec. & IC95\% F1 \\
 \midrule
-2 agentes + RAG & gemini-3.1-flash-lite & 250 & 0.54 & 0.98 & 0.70 & 0.57 & 0.17 & [0.64; 0.74] \\
+2 agentes + RAG & gemini-3.1-flash-lite & 300 & 0.53 & 0.97 & 0.69 & 0.56 & 0.15 & [0.64; 0.74] \\
 2 agentes + RAG & gemini-3.5-flash-lite & 150 & 0.58 & 0.60 & 0.59 & 0.59 & 0.57 & [0.49; 0.67] \\
 2 agentes + RAG & gemma-4-31b-it & 50 & 0.65 & 0.68 & 0.67 & 0.66 & 0.64 & [0.50; 0.81] \\
-Prompt único & gemini-3.1-flash-lite & 250 & 0.60 & 0.87 & 0.71 & 0.65 & 0.42 & [0.65; 0.76] \\
+Prompt único & gemini-3.1-flash-lite & 300 & 0.61 & 0.88 & 0.72 & 0.66 & 0.43 & [0.67; 0.77] \\
 Prompt único & gemini-3.5-flash-lite & 150 & 0.59 & 0.63 & 0.61 & 0.60 & 0.57 & [0.51; 0.70] \\
 Prompt único & gemma-4-31b-it & 50 & 0.70 & 0.56 & 0.62 & 0.66 & 0.76 & [0.43; 0.76] \\
-Regressão estrutural & semllm & 250 & 0.49 & 0.93 & 0.64 & 0.48 & 0.02 & [0.58; 0.69] \\
-kNN precedentes & semllm & 250 & 0.51 & 0.58 & 0.54 & 0.51 & 0.44 & [0.47; 0.61] \\
-Sempre alertar & -- & 250 & 0.50 & 1.00 & 0.67 & 0.50 & 0.00 & -- \\
+Regressão estrutural & semllm & 300 & 0.49 & 0.93 & 0.64 & 0.48 & 0.03 & [0.59; 0.69] \\
+kNN precedentes & semllm & 300 & 0.53 & 0.59 & 0.56 & 0.53 & 0.47 & [0.49; 0.62] \\
+Sempre alertar & -- & 300 & 0.50 & 1.00 & 0.67 & 0.50 & 0.00 & -- \\
 \bottomrule
 \end{tabular}
 
@@ -18,14 +18,14 @@ Sempre alertar & -- & 250 & 0.50 & 1.00 & 0.67 & 0.50 & 0.00 & -- \\
 \toprule
 Abordagem & Modelo & escalonamento & retrabalho & travamento \\
 \midrule
-2 agentes + RAG & gemini-3.1-flash-lite & 0.98 & 1.00 & 0.96 \\
+2 agentes + RAG & gemini-3.1-flash-lite & 0.97 & 1.00 & 0.96 \\
 2 agentes + RAG & gemini-3.5-flash-lite & 0.59 & 0.64 & 0.62 \\
 2 agentes + RAG & gemma-4-31b-it & 0.62 & 0.90 & 0.55 \\
-Prompt único & gemini-3.1-flash-lite & 0.89 & 0.83 & 0.93 \\
+Prompt único & gemini-3.1-flash-lite & 0.89 & 0.84 & 0.93 \\
 Prompt único & gemini-3.5-flash-lite & 0.68 & 0.50 & 0.79 \\
 Prompt único & gemma-4-31b-it & 0.46 & 0.60 & 0.73 \\
-Regressão estrutural & semllm & 0.87 & 0.89 & 0.93 \\
-kNN precedentes & semllm & 0.51 & 0.54 & 0.65 \\
+Regressão estrutural & semllm & 0.89 & 0.89 & 0.93 \\
+kNN precedentes & semllm & 0.55 & 0.56 & 0.64 \\
 \bottomrule
 \end{tabular}
 
@@ -33,9 +33,9 @@ kNN precedentes & semllm & 0.51 & 0.54 & 0.65 \\
 \toprule
 Sinal & Sem gargalo & Com gargalo & escalonamento & retrabalho & travamento \\
 \midrule
-ambiguidade escopo & 63% & 77% ($p$=0.027) & 73\% & 76\% & 75\% \\
-sentimento negativo & 5% & 5% ($p$=1.000) & 5\% & 2\% & 4\% \\
-discussao circular & 8% & 17% ($p$=0.054) & 13\% & 7\% & 30\% \\
+ambiguidade escopo & 65% & 75% ($p$=0.058) & 70\% & 73\% & 77\% \\
+sentimento negativo & 4% & 4% ($p$=1.000) & 5\% & 2\% & 3\% \\
+discussao circular & 7% & 17% ($p$=0.011) & 12\% & 11\% & 26\% \\
 \bottomrule
 \end{tabular}
 

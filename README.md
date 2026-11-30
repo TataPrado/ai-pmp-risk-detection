@@ -68,9 +68,9 @@ As pastas `data/` (amostras com o texto das issues) e `results/` (saídas brutas
 3. **`.env`** na raiz: `GOOGLE_API_KEY=...` e `LLM_MODEL=gemini-3.1-flash-lite`. Opcionais: `PROJECT` (padrão FLINK), `LLM_TRIES`, `LLM_MIN_INTERVAL` e `LLM_TIMEOUT`.
 4. **Amostra:** `python scripts/03_build_open.py --project FLINK --D 2019-01-01`. Para conferir que é a mesma amostra do TG1, compare com `experiments/tg1_flink/sample/`.
 5. **Índice e referências sem LLM:** `python scripts/05_build_index.py`.
-6. **LLMs:** `sh scripts/run_all.sh gemini-3.1-flash-lite 250`. Os scripts retomam de onde pararam se a cota diária acabar.
-7. **Métricas:** `python scripts/07_metrics.py --n 250`, que avalia todas as abordagens nas mesmas N primeiras issues do teste.
-8. **Exportação:** `python scripts/11_export_experiment.py --name <experimento> --n 250`.
+6. **LLMs:** `sh scripts/run_all.sh gemini-3.1-flash-lite 300`. Os scripts retomam de onde pararam se a cota diária acabar.
+7. **Métricas:** `python scripts/07_metrics.py --n 300`, que avalia todas as abordagens nas mesmas N primeiras issues do teste.
+8. **Exportação:** `python scripts/11_export_experiment.py --name <experimento> --n 300`.
 
 Todos os comandos rodam a partir da raiz do repositório. No nível gratuito da API do Gemini, a cota diária limita cada modelo a cerca de 150 a 250 issues por dia nos agentes.
 
