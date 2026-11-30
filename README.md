@@ -82,7 +82,9 @@ Todos os comandos rodam a partir da raiz do repositório. No nível gratuito da 
 
 **Dados (Public Jira Dataset):**
 
-> MONTGOMERY, L.; LÜDERS, C.; MAALEJ, W. An Alternative Issue Tracking Dataset of Public Jira Repositories. In: *2022 IEEE/ACM 19th International Conference on Mining Software Repositories (MSR)*, 2022, p. 73-77. DOI: [10.5281/zenodo.15719919](https://doi.org/10.5281/zenodo.15719919).
+> MONTGOMERY, L.; LÜDERS, C.; MAALEJ, W. An Alternative Issue Tracking Dataset of Public Jira Repositories. In: *2022 IEEE/ACM 19th International Conference on Mining Software Repositories (MSR)*, 2022, p. 73-77. DOI: [10.1145/3524842.3528486](https://doi.org/10.1145/3524842.3528486).
+>
+> Dataset usado (versão 7, 2025): MONTGOMERY, L.; LÜDERS, C.; MAALEJ, W. *The Public Jira Dataset*. Zenodo, 2025. DOI: [10.5281/zenodo.15719919](https://doi.org/10.5281/zenodo.15719919).
 
 ## Licença
 
