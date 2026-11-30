@@ -1,0 +1,24 @@
+# Segredos e ambiente local
+.env
+.venv/
+__pycache__/
+*.pyc
+
+# Dataset bruto (11 GB): baixar do Zenodo (ver README)
+/dataset/
+
+# Dados e saídas brutas: contêm texto das issues (anonimização incompleta) e são recriáveis pelos scripts.
+# A versão publicável, sem texto, fica em experiments/<nome>/ (gerada por scripts/11_export_experiment.py)
+/data/
+/results/
+
+# Dados e saídas brutas do recorte antigo (mesmo motivo)
+experiments/tg1_spark/data/
+experiments/tg1_spark/results/
+
+# Material usado só fora do repositório (Overleaf) e notas pessoais
+/figures/
+doc_tg_escrita/
+CLAUDE.md
+.claude/
+PLANO_REPOSITORIO.md

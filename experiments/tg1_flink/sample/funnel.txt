@@ -1,0 +1,25 @@
+== Funil ==
+  25492  Issues do projeto
+  12036  >= 3 comentários humanos ([HUMANO] ou [PR])
+  11293  Ainda aberta no 3º comentário humano
+  10855  Com descrição não vazia
+  10447  Observada por >= 90 dias após o corte
+Textos-modelo detectados: 109 | dias de lote: escalonamento 6, reabertura 6
+indice: n=5634 escalonamento=104 retrabalho=243 travamento=1409 gargalo=1689
+teste: n=4342 escalonamento=221 retrabalho=181 travamento=1460 gargalo=1730
+p75 (dias) por tipo x prioridade no índice (grupos com n>=30):
+   Bug          Blocker    p75=    10.9  n=313
+   Bug          Critical   p75=    25.5  n=296
+   Bug          Major      p75=    20.9  n=1474
+   Bug          Minor      p75=    13.5  n=327
+   Bug          5          p75=    12.8  n=75
+   Improvement  Blocker    p75=    16.2  n=58
+   Improvement  Critical   p75=    59.5  n=62
+   Improvement  Major      p75=   110.7  n=1248
+   Improvement  Minor      p75=    91.0  n=563
+   Improvement  5          p75=    12.7  n=102
+   New Feature  Major      p75=   771.3  n=307
+   New Feature  Minor      p75=  1185.6  n=124
+   Sub-task     Blocker    p75=     4.9  n=44
+   Sub-task     Major      p75=    62.3  n=519
+   Sub-task     Minor      p75=    47.2  n=78

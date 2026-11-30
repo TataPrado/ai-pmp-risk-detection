@@ -1,0 +1,68 @@
+# python scripts/07_metrics.py --n 250
+== Desempenho (FLINK; alerta vs. gargalo em 90 dias) ==
+2 agentes + RAG        gemini-3.1-flash-lite    n=250 VP=122 FP=104 FN=3 VN=21 P=0.54 R=0.98 F1=0.70 [0.64-0.74] Acc=0.57 Esp=0.17
+2 agentes + RAG        gemini-3.5-flash-lite    n=150 VP=45 FP=32 FN=30 VN=43 P=0.58 R=0.60 F1=0.59 [0.49-0.67] Acc=0.59 Esp=0.57
+2 agentes + RAG        gemma-4-31b-it           n= 50 VP=17 FP=9 FN=8 VN=16 P=0.65 R=0.68 F1=0.67 [0.50-0.81] Acc=0.66 Esp=0.64
+Prompt único           gemini-3.1-flash-lite    n=250 VP=109 FP=72 FN=16 VN=53 P=0.60 R=0.87 F1=0.71 [0.65-0.76] Acc=0.65 Esp=0.42
+Prompt único           gemini-3.5-flash-lite    n=150 VP=47 FP=32 FN=28 VN=43 P=0.59 R=0.63 F1=0.61 [0.51-0.70] Acc=0.60 Esp=0.57
+Prompt único           gemma-4-31b-it           n= 50 VP=14 FP=6 FN=11 VN=19 P=0.70 R=0.56 F1=0.62 [0.43-0.76] Acc=0.66 Esp=0.76
+Regressão estrutural   semllm                   n=250 VP=116 FP=122 FN=9 VN=3 P=0.49 R=0.93 F1=0.64 [0.58-0.69] Acc=0.48 Esp=0.02
+kNN precedentes        semllm                   n=250 VP=72 FP=70 FN=53 VN=55 P=0.51 R=0.58 F1=0.54 [0.47-0.61] Acc=0.51 Esp=0.44
+Sempre alertar         -                        n=250 P=0.50 R=1.00 F1=0.67 Acc=0.50
+
+== Recall por tipo de gargalo (fração dos casos daquele tipo que receberam alerta) ==
+2 agentes + RAG        gemini-3.1-flash-lite    escalonamento=0.98 retrabalho=1.00 travamento=0.96
+2 agentes + RAG        gemini-3.5-flash-lite    escalonamento=0.59 retrabalho=0.64 travamento=0.62
+2 agentes + RAG        gemma-4-31b-it           escalonamento=0.62 retrabalho=0.90 travamento=0.55
+Prompt único           gemini-3.1-flash-lite    escalonamento=0.89 retrabalho=0.83 travamento=0.93
+Prompt único           gemini-3.5-flash-lite    escalonamento=0.68 retrabalho=0.50 travamento=0.79
+Prompt único           gemma-4-31b-it           escalonamento=0.46 retrabalho=0.60 travamento=0.73
+Regressão estrutural   semllm                   escalonamento=0.87 retrabalho=0.89 travamento=0.93
+kNN precedentes        semllm                   escalonamento=0.51 retrabalho=0.54 travamento=0.65
+
+== McNemar: prompt único x agentes (mesmo modelo, issues em comum) ==
+gemini-3.1-flash-lite: n=250 só prompt único acerta=38, só agentes acertam=19, p=0.016
+gemini-3.5-flash-lite: n=150 só prompt único acerta=28, só agentes acertam=26, p=0.892
+gemma-4-31b-it: n=50 só prompt único acerta=8, só agentes acertam=8, p=1.000
+
+== Custo por issue (data/llm_log.jsonl) ==
+2 agentes + RAG        gemini-3.1-flash-lite    issues=250 tokens in/out por issue=2965/375 latência=13.9s
+2 agentes + RAG        gemini-3.5-flash-lite    issues=150 tokens in/out por issue=2950/314 latência=2.7s
+2 agentes + RAG        gemma-4-31b-it           issues=50 tokens in/out por issue=2933/1909 latência=113.3s
+Prompt único           gemini-3.1-flash-lite    issues=250 tokens in/out por issue=1458/178 latência=17.5s
+Prompt único           gemini-3.5-flash-lite    issues=150 tokens in/out por issue=1459/150 latência=1.1s
+Prompt único           gemma-4-31b-it           issues=50 tokens in/out por issue=1426/993 latência=57.1s
+
+== Evidências literais (substring, após normalizar espaços e caixa) ==
+2 agentes + RAG        gemini-3.1-flash-lite    512/539 = 95%
+  Agente 1 (trechos)   gemini-3.1-flash-lite    379/394 = 96%
+2 agentes + RAG        gemini-3.5-flash-lite    238/246 = 97%
+  Agente 1 (trechos)   gemini-3.5-flash-lite    89/90 = 99%
+2 agentes + RAG        gemma-4-31b-it           88/89 = 99%
+  Agente 1 (trechos)   gemma-4-31b-it           26/27 = 96%
+Prompt único           gemini-3.1-flash-lite    545/556 = 98%
+Prompt único           gemini-3.5-flash-lite    194/204 = 95%
+Prompt único           gemma-4-31b-it           46/49 = 94%
+
+== Sinais do Agente 1 x desfecho (gemini-3.1-flash-lite): % das issues com o sinal ==
+ambiguidade_escopo     sem=63% com=77% (p=0.027) | escalonamento=73% retrabalho=76% travamento=75%
+sentimento_negativo    sem=5% com=5% (p=1.000) | escalonamento=5% retrabalho=2% travamento=4%
+discussao_circular     sem=8% com=17% (p=0.054) | escalonamento=13% retrabalho=7% travamento=30%
+
+== Sinais do Agente 1 x desfecho (gemini-3.5-flash-lite): % das issues com o sinal ==
+ambiguidade_escopo     sem=31% com=37% (p=0.491) | escalonamento=32% retrabalho=32% travamento=47%
+sentimento_negativo    sem=1% com=4% (p=0.620) | escalonamento=3% retrabalho=4% travamento=3%
+discussao_circular     sem=1% com=3% (p=1.000) | escalonamento=0% retrabalho=4% travamento=6%
+
+== Sinais do Agente 1 x desfecho (gemma-4-31b-it): % das issues com o sinal ==
+ambiguidade_escopo     sem=24% com=36% (p=0.538) | escalonamento=31% retrabalho=50% travamento=36%
+sentimento_negativo    sem=0% com=8% (p=0.490) | escalonamento=8% retrabalho=10% travamento=0%
+discussao_circular     sem=0% com=0% (p=1.000) | escalonamento=0% retrabalho=0% travamento=0%
+JSON inválido agentes/gemini-3.1-flash-lite: 1
+JSON inválido agentes/gemini-3.5-flash-lite: 2
+JSON inválido agentes/gemma-4-31b-it: 0
+JSON inválido baseline/gemini-3.1-flash-lite: 0
+JSON inválido baseline/gemini-3.5-flash-lite: 0
+JSON inválido baseline/gemma-4-31b-it: 0
+
+Tabelas LaTeX: results/FLINK/tables.tex

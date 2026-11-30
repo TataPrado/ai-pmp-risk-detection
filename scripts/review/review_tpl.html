@@ -1,0 +1,183 @@
+<title>Revisão das justificativas</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&family=Space+Grotesk:wght@500;600&display=swap">
+<style>
+[hidden]{display:none!important}
+/* Layout: fila de cartões de revisão; em telas largas, texto da issue à esquerda e o que o modelo disse à direita */
+:root{
+  --bg:#f5f6f8; --surface:#fff; --ink:#1b2430; --muted:#5d6878; --line:#dde2ea; --accent:#2457a6; --accent-soft:#e6eefb;
+  --ok:#1f7a4d; --ok-soft:#e3f4ea; --bad:#b4372f; --bad-soft:#fbe7e5; --mark:#fff1b8; --mark-ink:#4a3b00; --code:#eef1f5;
+  --display:"Space Grotesk",system-ui,sans-serif; --body:"IBM Plex Sans",system-ui,sans-serif; --mono:"IBM Plex Mono",ui-monospace,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:#12161c;--surface:#1a2029;--ink:#e4e8ee;--muted:#9aa5b4;--line:#2c3440;--accent:#7ea8ec;--accent-soft:#1f2c42;--ok:#6fcf9b;--ok-soft:#173226;--bad:#f08a80;--bad-soft:#3a1d1b;--mark:#5a4a12;--mark-ink:#fff3c4;--code:#212833;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#12161c;--surface:#1a2029;--ink:#e4e8ee;--muted:#9aa5b4;--line:#2c3440;--accent:#7ea8ec;--accent-soft:#1f2c42;--ok:#6fcf9b;--ok-soft:#173226;--bad:#f08a80;--bad-soft:#3a1d1b;--mark:#5a4a12;--mark-ink:#fff3c4;--code:#212833;color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font:15px/1.6 var(--body);padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:0 64px}
+.wrap{max-width:1200px;margin:0 auto;display:flex;flex-direction:column;gap:20px}
+h1,h2{font-family:var(--display);margin:0;line-height:1.2;text-wrap:balance} h1{font-size:1.7rem} h2{font-size:1.15rem}
+p{margin:0}.muted{color:var(--muted)}
+.bar{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);padding-block:14px;border-bottom:1px solid var(--line);display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;justify-content:space-between}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--bg)}
+.tabs{display:flex;gap:6px;flex-wrap:wrap}
+.tabs button{font:inherit;border:1px solid var(--line);background:var(--surface);color:var(--ink);padding:5px 12px;border-radius:999px;cursor:pointer}
+.tabs button[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--surface)}
+.prog{font-variant-numeric:tabular-nums;color:var(--muted)} .prog b{color:var(--ink)}
+.status{font-size:.85rem}
+.guide{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:16px 18px;display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
+.guide h2{grid-column:1/-1}
+.guide b.s{color:var(--ok)} .guide b.n{color:var(--bad)}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:18px;display:flex;flex-direction:column;gap:14px}
+.card.done-s{border-color:var(--ok)} .card.done-n{border-color:var(--bad)}
+.head{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:baseline}
+.head .k{font-family:var(--mono);font-weight:500}
+.pill{font-size:.75rem;padding:2px 9px;border-radius:999px;background:var(--code);color:var(--muted)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+@media (max-width:860px){.grid{grid-template-columns:1fr}}
+.col{display:flex;flex-direction:column;gap:8px;min-width:0}
+.lbl{font-size:.72rem;letter-spacing:.07em;text-transform:uppercase;color:var(--muted);font-weight:600}
+pre.issue{white-space:pre-wrap;overflow-wrap:anywhere;font:12.5px/1.55 var(--mono);background:var(--code);padding:12px;border-radius:8px;max-height:460px;overflow:auto;margin:0}
+mark{background:var(--mark);color:var(--mark-ink);border-radius:2px;padding:0 1px}
+.just{font-size:1rem;line-height:1.6;background:var(--accent-soft);padding:12px 14px;border-radius:8px}
+ul.q{margin:0;padding-left:1.1em;display:flex;flex-direction:column;gap:4px;font:12.5px/1.5 var(--mono)}
+ul.q li{overflow-wrap:anywhere} .nf{color:var(--bad);font-family:var(--body);font-size:.78rem;margin-left:6px}
+.dec{display:flex;gap:14px;flex-wrap:wrap;font-variant-numeric:tabular-nums;color:var(--muted)} .dec b{color:var(--ink)}
+.sig{display:flex;flex-direction:column;gap:4px}
+.sig div{display:flex;justify-content:space-between;gap:8px;font-size:.9rem;border-bottom:1px solid var(--line);padding-bottom:3px}
+.sig .on{color:var(--accent);font-weight:600}
+.tw{overflow-x:auto} table{border-collapse:collapse;width:100%;font-size:.82rem}
+th,td{text-align:left;padding:4px 6px;border-bottom:1px solid var(--line);vertical-align:top} th{color:var(--muted);font-weight:500}
+td.mono{font-family:var(--mono);white-space:nowrap} tr.cit td{font-weight:600}
+.verdict{display:flex;flex-wrap:wrap;gap:10px;align-items:center;border-top:1px solid var(--line);padding-top:12px}
+.verdict button{font:600 .95rem var(--body);padding:7px 16px;border-radius:8px;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer}
+.verdict button.s[aria-pressed="true"]{background:var(--ok-soft);border-color:var(--ok);color:var(--ok)}
+.verdict button.n[aria-pressed="true"]{background:var(--bad-soft);border-color:var(--bad);color:var(--bad)}
+.verdict input{flex:1 1 260px;font:inherit;padding:7px 10px;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--ink);min-width:0}
+button:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.saved{font-size:.8rem;color:var(--muted);min-width:5em}
+.warn{background:var(--bad-soft);color:var(--bad);padding:10px 14px;border-radius:8px}
+</style>
+<div class="wrap">
+  <header style="padding-top:24px;display:flex;flex-direction:column;gap:6px">
+    <p class="lbl">TG1 · piloto Flink · Gemini 3.1 Flash Lite</p>
+    <h1>Revisão das justificativas</h1>
+    <p class="muted">20 casos do prompt único e 20 dos agentes, sorteados. O gabarito real está escondido de propósito.</p>
+  </header>
+  <section class="guide">
+    <h2>O que marcar</h2>
+    <p><b class="s">s</b>: tudo o que a justificativa afirma sobre a issue está no texto ao lado, ou é uma conclusão razoável dele. Nos agentes, o que ela diz sobre os precedentes bate com a tabela.</p>
+    <p><b class="n">n</b>: a justificativa afirma algo que não está no texto, distorce o que está, usa conhecimento de fora como se fosse da issue, ou diz algo errado sobre os precedentes.</p>
+    <p>Não avalie se o alerta estava certo; isso o gabarito mede. Uma justificativa genérica, que serviria para qualquer issue, é <b class="s">s</b>, mas anote "genérica" na observação.</p>
+    <p>Trechos <mark>destacados</mark> no texto são as evidências que o modelo citou e que existem literalmente. Evidência marcada "não encontrada" não está no texto.</p>
+  </section>
+  <div class="bar">
+    <div class="tabs" role="group" aria-label="Filtrar">
+      <button id="f-all" aria-pressed="true">Todos</button>
+      <button id="f-baseline" aria-pressed="false">Prompt único</button>
+      <button id="f-agentes" aria-pressed="false">Agentes</button>
+      <button id="f-todo" aria-pressed="false">Só pendentes</button>
+    </div>
+    <p class="prog" id="prog"></p>
+    <p class="status muted" id="status">Conectando ao armazenamento…</p>
+  </div>
+  <div id="list" style="display:flex;flex-direction:column;gap:18px"></div>
+</div>
+<script type="application/json" id="data">%%DATA%%</script>
+<script type="application/json" id="marks">%%MARKS%%</script>
+<script>
+const ITEMS = JSON.parse(document.getElementById("data").textContent);
+const state = JSON.parse(document.getElementById("marks").textContent || "{}");  // id -> {veredito, obs}
+let filter = "all", db = null, col = null;
+const $ = (t, cls, txt) => { const e = document.createElement(t); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; };
+
+function quoteList(arr) {
+  if (!arr.length) return $("p", "muted", "nenhuma");
+  const ul = $("ul", "q");
+  arr.forEach(([q, ok]) => { const li = $("li", null, "“" + q + "”"); if (!ok) li.append($("span", "nf", "não encontrada no texto")); ul.append(li); });
+  return ul;
+}
+function card(it) {
+  const c = $("article", "card"); c.id = "c-" + it.id;
+  const h = $("div", "head");
+  const left = $("div"); left.append($("span", "k", it.key), document.createTextNode("  "), $("span", "pill", it.ap === "agentes" ? "2 agentes + RAG" : "Prompt único"));
+  h.append(left); c.append(h);
+  const g = $("div", "grid");
+  const L = $("div", "col"); L.append($("p", "lbl", "Texto que o modelo leu"));
+  const pre = $("pre", "issue"); it.text.forEach(([s, m]) => pre.append(m ? $("mark", null, s) : document.createTextNode(s))); L.append(pre);
+  const R = $("div", "col");
+  R.append($("p", "lbl", "Decisão"));
+  const d = $("div", "dec"); d.innerHTML = "";
+  [["alerta", it.alerta ? "sim" : "não"], ["risco", String(it.risco)], ["tipo previsto", it.tipos_prev.join(", ") || "—"]].forEach(([a, b]) => { const s = $("span", null, a + " "); s.append($("b", null, b)); d.append(s); });
+  R.append(d, $("p", "lbl", "Justificativa"), $("p", "just", it.just), $("p", "lbl", "Evidências citadas"), quoteList(it.evid));
+  if (it.ap === "agentes") {
+    R.append($("p", "lbl", "Sinais do Agente 1"));
+    const sg = $("div", "sig");
+    it.sinais.forEach(([n, on, tr]) => { const row = $("div"); row.append($("span", null, n), $("span", on ? "on" : "muted", on ? "presente" : "ausente")); sg.append(row); if (on && tr.length) sg.append(quoteList(tr)); });
+    R.append(sg, $("p", "lbl", "Precedentes recuperados (negrito = citados pelo Agente 2)"));
+    const tw = $("div", "tw"), tb = $("table"); tb.innerHTML = "<thead><tr><th>Issue</th><th>Sim.</th><th>Desfecho real</th><th>Título</th></tr></thead>";
+    const body = $("tbody");
+    it.prec.forEach(([k, sim, out, tit]) => { const tr = $("tr", it.citados.includes(k) ? "cit" : null); tr.append($("td", "mono", k), $("td", null, Number(sim).toFixed(2)), $("td", null, out), $("td", null, tit)); body.append(tr); });
+    tb.append(body); tw.append(tb); R.append(tw);
+  }
+  g.append(L, R); c.append(g);
+  const v = $("div", "verdict"); v.append($("span", "lbl", "Sustentada pelo texto?"));
+  const bs = $("button", "s", "s"), bn = $("button", "n", "n");
+  const obs = $("input"); obs.id = "obs-" + it.id; obs.placeholder = "Observação (opcional): ex. inventou discordância, genérica";
+  const saved = $("span", "saved");
+  bs.id = "s-" + it.id; bn.id = "n-" + it.id;
+  bs.onclick = () => save(it.id, "s", obs.value, saved);
+  bn.onclick = () => save(it.id, "n", obs.value, saved);
+  obs.onchange = () => { if (state[it.id]?.veredito) save(it.id, state[it.id].veredito, obs.value, saved); };
+  v.append(bs, bn, obs, saved); c.append(v);
+  c._paint = () => {
+    const st = state[it.id] || {};
+    bs.setAttribute("aria-pressed", st.veredito === "s"); bn.setAttribute("aria-pressed", st.veredito === "n");
+    if (document.activeElement !== obs) obs.value = st.obs || "";
+    c.classList.toggle("done-s", st.veredito === "s"); c.classList.toggle("done-n", st.veredito === "n");
+    c.hidden = !(filter === "all" || filter === it.ap || (filter === "todo" && !st.veredito));
+    const only = decodeURIComponent(location.hash.slice(1));  // #agentes__FLINK-21555 mostra um cartão só
+    if (only) c.hidden = it.id !== only;
+  };
+  return c;
+}
+const cards = ITEMS.map(card);
+document.getElementById("list").append(...cards);
+function paint() {
+  cards.forEach(c => c._paint());
+  const n = ITEMS.filter(i => state[i.id]?.veredito).length;
+  const nb = ITEMS.filter(i => i.ap === "baseline" && state[i.id]?.veredito).length;
+  const p = document.getElementById("prog"); p.textContent = "";
+  p.append(document.createTextNode("Revisados "), $("b", null, n + "/" + ITEMS.length), document.createTextNode(` · prompt único ${nb}/20 · agentes ${n - nb}/20`));
+}
+async function save(id, veredito, obs, el) {
+  state[id] = { veredito, obs }; paint();
+  if (!col) { el.textContent = "marcado (local)"; return; }
+  el.textContent = "salvando…";
+  try { const it = ITEMS.find(i => i.id === id); await col.doc(id).set({ ap: it.ap, key: it.key, veredito, obs: obs || "" }); el.textContent = "salvo"; }
+  catch (e) { el.textContent = "erro ao salvar"; }
+}
+["all", "baseline", "agentes", "todo"].forEach(f => document.getElementById("f-" + f).onclick = () => {
+  filter = f; document.querySelectorAll(".tabs button").forEach(b => b.setAttribute("aria-pressed", b.id === "f-" + f)); paint();
+});
+paint();
+(async () => {
+  const status = document.getElementById("status");
+  db = await window.claude?.use?.("db") ?? null;
+  if (!db) {  // modo local: marcações embutidas (review_raw) e exportação em JSON
+    status.textContent = "Modo local: as marcações ficam nesta aba; use Exportar para salvá-las. ";
+    const b = $("button", null, "Exportar marcações (JSON)");
+    b.onclick = () => {
+      const out = Object.entries(state).map(([id, x]) => ({ id, ap: id.split("__")[0], key: id.split("__")[1], veredito: x.veredito, obs: x.obs || "" }));
+      const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([JSON.stringify(out, null, 1)], { type: "application/json" }));
+      a.download = "revisao_marcacoes.json"; a.click();
+    };
+    status.append(b); return;
+  }
+  col = db.collection("revisao");
+  const t = setTimeout(() => { status.textContent = "O armazenamento está demorando; você pode marcar mesmo assim."; }, 10000);
+  col.onSnapshot(snap => {
+    clearTimeout(t);
+    snap.docs.forEach(d => { const x = d.data(); if (x) state[d.id] = { veredito: x.veredito, obs: x.obs }; });
+    status.textContent = "Marcações salvas automaticamente"; paint();
+  }, () => { clearTimeout(t); status.textContent = "Não foi possível ler as marcações salvas."; });
+})();
+</script>

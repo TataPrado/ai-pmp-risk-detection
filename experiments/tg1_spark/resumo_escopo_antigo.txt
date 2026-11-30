@@ -1,0 +1,5 @@
+Pergunta: lendo só a conversa de uma issue ainda aberta, a IA antecipa se ela vai virar gargalo, ou seja, travar (demorar mais que issues do mesmo tipo e prioridade), escalar (prioridade aumentada) ou ser refeita (reaberta)?
+Como: o Agente 1 marca os 3 sinais do AI-PMP com trechos do texto. O Agente 2 cruza esses sinais com issues passadas parecidas (RAG) e decide se dá alerta e de que tipo. Tudo isso é comparado com um prompt único, com réguas simples e em 2 LLMs.
+O que se mede: acerto do alerta, qual sinal realmente antecede cada tipo de gargalo, custo e se as evidências citadas existem no texto.
+TG1: validar no nível da issue, no Spark, com o pipeline já parametrizado por projeto.
+TG2: perfilamento automático de projetos, teste em outros projetos, tempo esperado estimado por issues parecidas e agregação por componente ou versão para chegar ao gargalo de projeto.
