@@ -3,11 +3,9 @@
 Código do Trabalho de Graduação de Tabata Paola do Prado Rodrigues (FEM/Unicamp), orientado pelo Prof. Dr. Rosley Anholon:
 *Validação Empírica do Modelo AI-PMP para Detecção Preditiva de Gargalos via Modelos de Linguagem.*
 
-> **Aviso:** este **não** é o repositório oficial do AI-PMP nem tem relação com os autores do artigo original. O AI-PMP foi proposto por Meng (2025) apenas em nível conceitual; este repositório é uma tentativa independente, feita em um trabalho de graduação, de colocar parte dessa proposta em prática e avaliá-la com dados reais. As escolhas de implementação (agentes, prompts, corte, desfechos e métricas) são deste trabalho e não do artigo.
->
-> MENG, L. Y. From Reactive to Proactive: Integrating Agentic AI and Automated Workflows for Intelligent Project Management (AI-PMP). *Frontiers in Engineering*, v. 1, n. 1, p. 82–93, 2025. DOI: 10.63313/FE.9003.
+> **Aviso:** este **não** é o repositório oficial do AI-PMP nem tem relação com os autores do artigo original. O AI-PMP foi proposto por [Meng (2025)](https://doi.org/10.63313/FE.9003) apenas em nível conceitual; este repositório é uma tentativa independente, feita em um trabalho de graduação, de colocar parte dessa proposta em prática e avaliá-la com dados reais. As escolhas de implementação (agentes, prompts, corte, desfechos e métricas) são deste trabalho e não do artigo.
 
-O trabalho implementa um recorte do modelo conceitual AI-PMP (Meng, 2025): o *Risk Agent* e o *Project Memory Agent*, em uma arquitetura de dois agentes com **LangGraph** e **RAG ingênuo**. Essa arquitetura é comparada a um **prompt único** e a referências sem LLM.
+O trabalho implementa um recorte do modelo conceitual AI-PMP, proposto por [Meng (2025)](https://doi.org/10.63313/FE.9003): o *Risk Agent* e o *Project Memory Agent*, em uma arquitetura de dois agentes com **LangGraph** e **RAG ingênuo**. Essa arquitetura é comparada a um **prompt único** e a referências sem LLM.
 
 O objetivo de longo prazo é que este repositório se torne a base de um framework para detectar gargalos em issues de qualquer projeto no Jira. Nesta primeira versão, o código ainda é organizado como o pipeline do piloto (`scripts/`). Os resultados de cada aplicação ficam separados em `experiments/`.
 
@@ -76,11 +74,15 @@ As pastas `data/` (amostras com o texto das issues) e `results/` (saídas brutas
 
 Todos os comandos rodam a partir da raiz do repositório. No nível gratuito da API do Gemini, a cota diária limita cada modelo a cerca de 150 a 250 issues por dia nos agentes.
 
-## Dados e citação
+## Referências
 
-Os dados vêm do **Public Jira Dataset**:
+**Modelo AI-PMP (artigo que este trabalho tenta colocar em prática):**
 
-> MONTGOMERY, L.; LÜDERS, C.; MAALEJ, W. An Alternative Issue Tracking Dataset of Public Jira Repositories. In: *2022 IEEE/ACM 19th International Conference on Mining Software Repositories (MSR)*, 2022, p. 73-77. DOI: 10.5281/zenodo.15719919.
+> MENG, L. Y. From Reactive to Proactive: Integrating Agentic AI and Automated Workflows for Intelligent Project Management (AI-PMP). *Frontiers in Engineering*, v. 1, n. 1, p. 82–93, 2025. DOI: [10.63313/FE.9003](https://doi.org/10.63313/FE.9003).
+
+**Dados (Public Jira Dataset):**
+
+> MONTGOMERY, L.; LÜDERS, C.; MAALEJ, W. An Alternative Issue Tracking Dataset of Public Jira Repositories. In: *2022 IEEE/ACM 19th International Conference on Mining Software Repositories (MSR)*, 2022, p. 73-77. DOI: [10.5281/zenodo.15719919](https://doi.org/10.5281/zenodo.15719919).
 
 ## Licença
 
